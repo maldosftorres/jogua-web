@@ -82,3 +82,21 @@ html:has(dialog[open]) { overflow:hidden }
   /* Keep fields at least 16px to prevent automatic focus zoom on phones. */
   input,select,textarea { font-size:max(1rem,16px) }
 }
+
+.font-options { border:0; padding:0; margin:0; min-width:0 }
+.font-options legend { padding:0; margin-bottom:.6rem; font-weight:650 }
+.font-tags { display:flex; flex-wrap:wrap; gap:.5rem }
+.font-tags button.chip { border:2px solid transparent; justify-content:center }
+.font-tags button[aria-pressed=true] { border-color:var(--ink) }
+:root button.appearance-switch[role=switch] {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  width:100%; min-height:56px; padding:.65rem .8rem; border:1px solid var(--line);
+  background:var(--surface); color:var(--ink); text-align:left;
+}
+button.appearance-switch[role=switch]::before { display:none }
+.switch-track { position:relative; flex-shrink:0; width:48px; height:28px; border-radius:20px; background:#617187 }
+.switch-track::after { content:''; position:absolute; left:3px; top:3px; width:22px; height:22px; border-radius:50%; background:#fff }
+.appearance-switch[aria-checked=true] .switch-track { background:#007d69 }
+.appearance-switch[aria-checked=true] .switch-track::after { left:23px }
+:root[data-theme=dark] .appearance-switch[aria-checked=true] .switch-track { background:#79dfc5 }
+:root[data-theme=dark] .appearance-switch[aria-checked=true] .switch-track::after { background:#10243b }

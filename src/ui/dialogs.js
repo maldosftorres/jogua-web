@@ -57,21 +57,26 @@ export function formModal(form,title,id) {
 
 export function appearance(button) {
   const content = el('div','stack');
-  const choices = {};
-  for (const [key,title,values] of [
-    ['theme','Tema',[['dark','Oscuro'],['light','Claro'],['system','Del dispositivo']]],
-    ['fontSize','Tamaño del texto',[['small','Pequeño'],['medium','Mediano'],['large','Grande']]]
-  ]) {
-    const label = el('label','',title), select = el('select'); select.id = 'appearance-'+key;
-    for (const [value,name] of values) select.append(new Option(name,value));
-    select.addEventListener('change',() => window.dispatchEvent(new CustomEvent('jogua-appearance',{detail:{[key]:select.value}})));
-    label.append(select); content.append(label); choices[key] = select;
+  const update = detail => window.dispatchEvent(new CustomEvent('jogua-appearance',{detail}));
+  const theme = el('button','appearance-switch','Modo oscuro'); theme.type = 'button'; theme.id = 'appearance-theme'; theme.setAttribute('role','switch');
+  const track = el('span','switch-track'); track.setAttribute('aria-hidden','true'); theme.append(track);
+  theme.addEventListener('click',() => update({theme:document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'}));
+  const automaticLabel = el('label','inline-check','Usar tema del dispositivo'), automatic = el('input');
+  automatic.type = 'checkbox'; automatic.id = 'appearance-system'; automaticLabel.prepend(automatic);
+  automatic.addEventListener('change',() => update({theme:automatic.checked ? 'system' : document.documentElement.dataset.theme}));
+  const sizes = el('fieldset','font-options'); sizes.id = 'appearance-fontSize'; sizes.append(el('legend','','Tamaño del texto'));
+  const tags = el('div','font-tags');
+  for (const [value,title] of [['small','Pequeño'],['medium','Mediano'],['large','Grande']]) {
+    const tag = el('button','chip',title); tag.type = 'button'; tag.dataset.fontSize = value;
+    tag.addEventListener('click',() => update({fontSize:value})); tags.append(tag);
   }
+  sizes.append(tags); content.append(theme,automaticLabel,sizes);
   content.append(el('p','appearance-preview','Así se verá el texto de tus listas y productos.'));
   const note = el('p','muted','Los cambios se aplican al instante y se guardan en este navegador.'); note.setAttribute('role','status'); content.append(note);
   const sync = () => {
-    choices.theme.value = document.documentElement.dataset.themePreference;
-    choices.fontSize.value = document.documentElement.dataset.fontSize;
+    theme.setAttribute('aria-checked',String(document.documentElement.dataset.theme === 'dark'));
+    automatic.checked = document.documentElement.dataset.themePreference === 'system';
+    for (const tag of tags.children) tag.setAttribute('aria-pressed',String(tag.dataset.fontSize === document.documentElement.dataset.fontSize));
     if (document.documentElement.dataset.appearanceStorage === 'unavailable') note.textContent = 'El navegador no permite guardar la apariencia. El cambio se aplica a esta página.';
   };
   window.addEventListener('jogua-theme-change',sync); sync();
