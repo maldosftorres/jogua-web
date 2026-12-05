@@ -1,4 +1,5 @@
-import { $,el,linkRow,listen,url } from './common.js';
+import { modal } from './dialogs.js';
+import { $,el,iconOnly,linkRow,listen,url } from './common.js';
 import { budgetValue,saveBudget } from '../data/purchases.js';
 import { exportBackup,inspectBackup,restoreBackup } from '../data/backup.js';
 import { alertPreferences,saveAlerts } from '../data/preferences.js';
@@ -11,6 +12,15 @@ function download(backup,kind) {
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(href),60000);
 }
 export async function settings() {
+  const importSection = $('#file').closest('section');
+  const importing = el('div','stack');
+  importing.append($('#file').parentElement,importSection.querySelector('.text-link'),$('#preview'));
+  const importButton = iconOnly(el('button'),'upload','Importar plantilla'); importButton.type = 'button'; importButton.id = 'open-import'; importSection.append(importButton);
+  modal(importing,'Importar plantilla',{id:'import-dialog',trigger:importButton,host:importSection});
+  const restoreSection = $('#restore-file').closest('section'), restoring = el('div','stack');
+  restoring.append($('#restore-file').parentElement,$('#restore-preview'));
+  const restoreButton = iconOnly(el('button','secondary'),'restore','Restaurar respaldo'); restoreButton.type = 'button'; restoreButton.id = 'open-restore'; restoreSection.append(restoreButton);
+  const restoreModal = modal(restoring,'Restaurar respaldo',{id:'restore-dialog',trigger:restoreButton,host:restoreSection});
   importer();
   const links = $('#manage-links');
   for (const [path,glyph,title,desc] of [
@@ -57,7 +67,7 @@ export async function settings() {
     try {
       await restoreBackup(selected,previous);
       $('#restore-preview').hidden = true; $('#restore-file').value = ''; $('#budget').value = (await budgetValue()) ?? '';
-      $('#backup-status').textContent = 'Respaldo restaurado.';
+      restoreModal.dialog.close(); $('#backup-status').textContent = 'Respaldo restaurado.';
     } finally { previous = null; }
   });
 }

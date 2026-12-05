@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const prefix = 'jogua:' + new URL(scope).pathname + ':';
-const release = 'v1.0.0-rc3';
+const release = 'v1.0.0-rc4';
 const cacheName = prefix + release;
 const files = [
   'assets/css/app.css',
@@ -53,6 +53,7 @@ const files = [
   'src/ui/catalog.js',
   'src/ui/checkout.js',
   'src/ui/common.js',
+  'src/ui/dialogs.js',
   'src/ui/compare.js',
   'src/ui/history.js',
   'src/ui/home.js',

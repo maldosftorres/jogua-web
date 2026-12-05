@@ -1,3 +1,4 @@
+import { copyModal } from './dialogs.js';
 import { $,el,url,listen,listUrl } from './common.js';
 import { previewCheckout,finishPurchase,repeatList } from '../data/purchases.js';
 import { editList,archiveList } from '../data/shopping.js';
@@ -16,10 +17,7 @@ export function listActions(list,settle) {
     if (!window.confirm('¿Archivar esta lista y quitarla de las compras activas?')) return;
     await settle(); await archiveList(id); location.assign(url('index.html'));
   });
-  listen($('#repeat'),'click',async e => {
-    const button = e.currentTarget; button.disabled = true;
-    try { await settle(); location.assign(listUrl(await repeatList(id))); } finally { button.disabled = false; }
-  });
+  copyModal($('#repeat'),'Duplicar lista',async () => { await settle(); location.assign(listUrl(await repeatList(id))); });
   let revision = 0;
   async function review() {
     const current = ++revision;

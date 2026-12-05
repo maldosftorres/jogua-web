@@ -1,3 +1,4 @@
+import { formModal,modal } from './dialogs.js';
 import { iconOnly,$,el,listen } from './common.js';
 import { options } from './catalog.js';
 import { limitsData,externalUsage,releaseUsage } from '../data/limits.js';
@@ -7,6 +8,7 @@ import { alertPreferences } from '../data/preferences.js';
 import { pyg } from '../domain/pricing.js';
 
 export async function limitsPage() {
+  const adding = formModal($('#usage-form'),'Registrar consumo externo','usage');
   const alerts = await alertPreferences();
   let data = await limitsData();
   const ruleSelect = $('#limit-rule'), payment = $('#limit-payment'), date = $('#limit-date');
@@ -14,7 +16,7 @@ export async function limitsPage() {
   options(payment,data.payments,'Sin especificar'); date.value = businessDate();
   function render() {
     const rule = data.rules.find(row => row.id === ruleSelect.value), box = $('#limit-balance'), entries = $('#limit-entries');
-    box.replaceChildren(); entries.replaceChildren(); $('#usage-submit').disabled = !rule;
+    box.replaceChildren(); entries.replaceChildren(); $('#usage-submit').disabled = adding.trigger.disabled = !rule;
     if (!rule) { box.append(el('p','muted','Configurá un tope por período en Descuentos para empezar.')); return; }
     if (!validDate(date.value)) throw new Error('Elegí una fecha válida.');
     const key = limitKey(rule,payment.value || null,date.value), used = usedLimit(data.ledger,key);
@@ -35,14 +37,14 @@ export async function limitsPage() {
         el('p','',row.date+' · '+pyg(row.amountPyg)),el('p','muted',row.note));
       const remaining = row.amountPyg+data.ledger.filter(r => r.parentId === row.id).reduce((sum,r) => sum+r.amountPyg,0);
       if (row.kind !== 'adjustment' && remaining > 0) {
-        const details = el('details'); details.append(el('summary','','Registrar liberación / corrección'));
+        const trigger = iconOnly(el('button','secondary'),'plus','Registrar liberación / corrección'); trigger.type = 'button'; article.append(trigger);
         const form = el('form','stack');
         const amountLabel = el('label','','Importe a liberar (Gs., máximo '+pyg(remaining)+')'), amount = el('input'); amount.inputMode = 'numeric'; amount.required = true; amountLabel.append(amount);
         const noteLabel = el('label','','Motivo'), note = el('input'); note.required = true; note.maxLength = 500; noteLabel.append(note);
         const allowedLabel = el('label','inline-check','Confirmo que las condiciones permiten liberar este consumo'), allowed = el('input'); allowed.type = 'checkbox'; allowed.required = true; allowedLabel.prepend(allowed);
-        const button = iconOnly(el('button','','Guardar ajuste'),'save'); form.append(amountLabel,noteLabel,allowedLabel,button); details.append(form); article.append(details);
+        const button = iconOnly(el('button','','Guardar ajuste'),'save'); form.append(amountLabel,noteLabel,allowedLabel,button); const adjustment = modal(form,'Registrar liberación / corrección',{trigger,host:article});
         listen(form,'submit',async e => { e.preventDefault(); button.disabled = true;
-          try { await releaseUsage(row.id,amount.value,note.value,allowed.checked); data = await limitsData(); render(); $('#limit-status').textContent = 'Ajuste registrado.'; }
+          try { await releaseUsage(row.id,amount.value,note.value,allowed.checked); data = await limitsData(); adjustment.dialog.close(); render(); adding.trigger.focus(); $('#limit-status').textContent = 'Ajuste registrado.'; }
           finally { button.disabled = false; }
         });
       }
@@ -53,7 +55,7 @@ export async function limitsPage() {
   listen(payment,'change',render); listen(date,'change',render);
   listen($('#usage-form'),'submit',async e => {
     e.preventDefault(); $('#usage-submit').disabled = true;
-    try { await externalUsage(ruleSelect.value,payment.value || null,date.value,$('#usage-amount').value,$('#usage-note').value); data = await limitsData(); $('#usage-form').reset(); render(); $('#limit-status').textContent = 'Consumo externo registrado.'; }
+    try { await externalUsage(ruleSelect.value,payment.value || null,date.value,$('#usage-amount').value,$('#usage-note').value); data = await limitsData(); $('#usage-form').reset(); adding.dialog.close(); render(); $('#limit-status').textContent = 'Consumo externo registrado.'; }
     finally { $('#usage-submit').disabled = false; }
   });
   payment.value = data.rules.find(row => row.id === ruleSelect.value)?.paymentMethodIds?.[0] ?? '';

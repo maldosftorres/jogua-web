@@ -1,4 +1,5 @@
 import { setupInputs } from './inputs.js';
+import { appearance } from './dialogs.js';
 export const root = new URL('../../', import.meta.url);
 export const url = path => new URL(path, root).href;
 export const listUrl = id => url('pages/lista.html?id=' + encodeURIComponent(id));
@@ -25,13 +26,15 @@ export function iconOnly(node,glyph,label = node.getAttribute('aria-label') || n
   return node;
 }
 export function report(error) {
-  const box = $('#error');
+  const box = $('dialog[open] [data-dialog-error]') || $('#error');
   box.hidden = false;
   box.textContent = error?.name === 'QuotaExceededError' ? 'El dispositivo no tiene espacio para guardar.' : error?.message || 'Ocurrió un error al acceder a los datos locales.';
+  box.scrollIntoView({block:'nearest'});
 }
 export function listen(node, event, fn) {
   node.addEventListener(event, async e => {
-    try { $('#error').hidden = true; await fn(e); } catch (error) { report(error); }
+    if (event === 'submit' || event === 'click') node.dataset.saving = 'true';
+    try { for (const box of document.querySelectorAll('#error,[data-dialog-error]')) box.hidden = true; await fn(e); } catch (error) { report(error); } finally { delete node.dataset.saving; }
   });
 }
 export function linkRow(href, glyph, title, subtitle) {
@@ -55,12 +58,7 @@ export function initShell() {
   const headerInner = el('div','head-inner');
   headerInner.append(brand);
   const theme = el('button','theme-toggle'); theme.type = 'button';
-  const showTheme = () => {
-    const dark = document.documentElement.dataset.theme === 'dark';
-    iconOnly(theme,dark ? 'sun' : 'moon',dark ? 'Activar modo claro' : 'Activar modo oscuro');
-  };
-  theme.addEventListener('click',() => window.dispatchEvent(new Event('jogua-toggle-theme')));
-  window.addEventListener('jogua-theme-change',showTheme); showTheme(); headerInner.append(theme);
+  iconOnly(theme,'appearance','Apariencia'); appearance(theme); headerInner.append(theme);
   head.append(headerInner);
   const nav = $('nav');
   for (const [id,title,path,glyph] of routes) {

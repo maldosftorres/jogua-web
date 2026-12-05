@@ -1,3 +1,4 @@
+import { modal,copyModal } from './dialogs.js';
 import { iconOnly,$,el,listen,listUrl } from './common.js';
 import { historyData,repeatList,recordCashback } from '../data/purchases.js';
 import { recordRefund } from '../data/refunds.js';
@@ -48,14 +49,16 @@ export async function historyPage() {
         if (r.expectedCashbackPyg > 0) {
           const form = el('form','buttons'), label = el('label','','Total recibido (Gs.)'), input = el('input');
           input.inputMode = 'numeric'; input.required = true; input.value = r.receivedCashbackPyg;
-          const save = iconOnly(el('button','','Guardar reintegro'),'save'); label.append(input); form.append(label,save); detail.append(form);
+          const save = iconOnly(el('button','','Guardar reintegro'),'save'); label.append(input); form.append(label,save);
+          const trigger = iconOnly(el('button','secondary'),'plus','Registrar reintegro'); trigger.type = 'button'; detail.append(trigger);
+          modal(form,'Registrar reintegro',{trigger,host:detail});
           listen(form,'submit',async e => {
             e.preventDefault(); save.disabled = true;
             try { await recordCashback(r.id,input.value,r.receivedCashbackPyg); location.reload(); } finally { save.disabled = false; }
           });
         }
-        const returns = el('details');
-        returns.append(el('summary','','Registrar devolución'));
+        const returns = el('div');
+        const returnButton = iconOnly(el('button','secondary'),'plus','Registrar devolución'); returnButton.type = 'button'; detail.append(returnButton);
         returns.append(el('p','muted','Registrá el dinero devuelto por el comercio y el reintegro pendiente cancelado. El ajuste se atribuye al mes de compra. Los topes se liberan por separado en Topes cuando las condiciones lo permiten.'));
         for (const refund of r.refunds ?? []) returns.append(el('p','receipt-line',refund.date+' · '+pyg(refund.amountPyg)+' · '+refund.note+' · Reintegro cancelado: '+pyg(refund.cancelledCashbackPyg)));
         const refundForm = el('form','form-grid'), controls = {};
@@ -67,7 +70,7 @@ export async function historyPage() {
           label.append(control); refundForm.append(label); controls[key] = control;
         }
         const saveRefund = iconOnly(el('button','secondary','Guardar devolución'),'save'), operationId = crypto.randomUUID();
-        refundForm.append(saveRefund); returns.append(refundForm); detail.append(returns);
+        refundForm.append(saveRefund); returns.append(refundForm); modal(returns,'Registrar devolución',{trigger:returnButton,host:detail});
         listen(refundForm,'submit',async event => {
           event.preventDefault(); saveRefund.disabled = true;
           try {
@@ -78,7 +81,7 @@ export async function historyPage() {
         card.append(detail);
       }
       const repeat = iconOnly(el('button','secondary','Repetir compra'),'repeat');
-      listen(repeat,'click',async () => { repeat.disabled = true; try { location.assign(listUrl(await repeatList(id))); } finally { repeat.disabled = false; } });
+      copyModal(repeat,'Repetir compra',async () => location.assign(listUrl(await repeatList(id))),card);
       card.append(repeat); box.append(card);
     }
     if (!box.children.length) box.append(el('p','card muted','No hay compras cerradas para esta vista.'));

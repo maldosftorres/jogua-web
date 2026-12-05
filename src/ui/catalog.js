@@ -8,6 +8,7 @@ import { usualQuantity } from '../domain/template.js';
 import { calculationNames,periodNames } from '../domain/limits.js';
 import { limitsData } from '../data/limits.js';
 import { quantityInput,formatMoneyInput } from './inputs.js';
+import { modal } from './dialogs.js';
 
 const titles = { products:'Productos',categories:'Categorías',stores:'Supermercados',paymentMethods:'Medios de pago',promotions:'Promociones' };
 const singular = { products:'producto',categories:'categoría',stores:'supermercado',paymentMethods:'medio de pago',promotions:'regla' };
@@ -32,6 +33,13 @@ export async function catalogPage(table = new URL(location.href).searchParams.ge
   let data = await catalogs(), editing = null;
   const promo = table === 'promotions';
   const box = $('#records'), form = $('#record-form'), fields = $('#record-fields');
+  const editorSection = form.parentElement, heading = $('#editor-heading');
+  const add = iconOnly(el('button'),'plus','Agregar '+singular[table]); add.type = 'button'; add.id = 'open-record';
+  $('#records-heading').parentElement.append(add);
+  const status = $('#record-status'); $('#records').before(status);
+  const editor = modal(form,'Agregar '+singular[table],{id:'record-dialog',host:editorSection.parentElement});
+  heading.remove(); editorSection.remove(); editor.heading.id = 'editor-heading'; editor.dialog.setAttribute('aria-labelledby','editor-heading');
+  add.addEventListener('click',() => edit({},true));
   $('#records-heading').textContent = promo ? 'Mis promociones' : titles[table];
   if (promo) {
     const {receipts} = await historyData(businessDate().slice(0,7));
@@ -94,7 +102,7 @@ export async function catalogPage(table = new URL(location.href).searchParams.ge
     }
     if (!rows.length) box.append(el('p','muted',term ? 'Sin coincidencias.' : 'Todavía no hay registros para esta vista.'));
   }
-  async function refresh() { data = await catalogs(); render(); edit(); }
+  async function refresh() { data = await catalogs(); render(); edit({},false); }
   function field(title,key,value,choices,type = 'text') {
     const wrap = el('label','',title), control = el(choices ? 'select' : 'input');
     control.name = key;
@@ -159,8 +167,8 @@ export async function catalogPage(table = new URL(location.href).searchParams.ge
       const check = el('input'); check.type = 'checkbox'; check.name = 'verified'; check.checked = row.verificationStatus === 'user_verified';
       verified.prepend(check); fields.append(verified);
     }
-    $('#cancel-edit').hidden = !editing && !row.name;
-    if (scroll && row.name) form.elements.name.focus();
+    $('#cancel-edit').hidden = false;
+    if (scroll) { editor.open(); form.elements.name.focus(); }
   }
   function values() {
     const formData = new FormData(form);
@@ -192,9 +200,9 @@ export async function catalogPage(table = new URL(location.href).searchParams.ge
   listen(form,'submit',async event => {
     event.preventDefault();
     const submit = form.querySelector('[type=submit]'); submit.disabled = true;
-    try { await saveRecord(table,editing,values()); await refresh(); $('#record-status').textContent = 'Guardado en este dispositivo.'; }
+    try { await saveRecord(table,editing,values()); await refresh(); editor.dialog.close(); add.focus(); $('#record-status').textContent = 'Guardado en este dispositivo.'; }
     finally { submit.disabled = false; }
   });
-  listen($('#record-search'),'input',render); listen($('#inactive'),'change',render); listen($('#cancel-edit'),'click',() => edit());
+  listen($('#record-search'),'input',render); listen($('#inactive'),'change',render); $('#cancel-edit').addEventListener('click',editor.dismiss);
   render(); edit({},false);
 }

@@ -1,3 +1,4 @@
+import { formModal } from './dialogs.js';
 import { overview, loadList, updateLine, addLine, saveSummaryScope } from '../data/shopping.js';
 import { usualQuantity } from '../domain/template.js';
 import { pyg, grossAmount } from '../domain/pricing.js';
@@ -159,6 +160,7 @@ export async function shopping() {
   });
   listen($('#search'),'input',filter);
   const form = $('#add-line');
+  const adding = formModal(form,'Agregar producto','add-line');
   quantityInput(form.elements.quantity);
   options(form.elements.productId,data.products.filter(r => r.active),'Producto manual');
   options(form.elements.storeId,data.stores.filter(r => r.active),'Sin comercio');
@@ -177,7 +179,7 @@ export async function shopping() {
       await addLine(id,form.elements.product.value,form.elements.quantity.value.trim(),{productId:form.elements.productId.value,storeId:form.elements.storeId.value});
       const fresh = await loadList(id);
       for (const item of fresh.items) if (!rows.has(item.id)) { state.items.push(item); drawItem(item); }
-      form.reset(); form.elements.product.readOnly = false; $('#search').value = ''; filter(); summary(); form.elements.product.focus();
+      form.reset(); form.elements.product.readOnly = false; $('#search').value = ''; filter(); summary(); adding.dialog.close(); $('#saved').textContent = 'Producto agregado.';
     } finally { button.disabled = false; }
   });
 }
