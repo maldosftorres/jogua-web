@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es-PY">
   <head>
-    <meta name="jogua-release" content="v1.0.0-rc5">
+    <meta name="jogua-release" content="v1.0.0-rc6">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#07549b">
@@ -29,6 +29,16 @@
       <div class="content">
         <p id="error" class="error" role="alert" hidden></p>
         <noscript>Activá JavaScript para usar Joguá.</noscript>
+        <section class="card" id="app-updates">
+          <h2>Actualizaciones</h2>
+          <p class="muted">Versión instalada: <span id="app-version"></span></p>
+          <p id="update-status" role="status">Preparando búsqueda de actualizaciones…</p>
+          <div class="buttons">
+            <button type="button" id="check-update" data-action-icon="repeat">Buscar actualizaciones</button>
+            <button type="button" id="apply-update" data-action-icon="download" hidden>Actualizar ahora</button>
+          </div>
+          <p class="muted">Te avisamos dentro de la app cuando haya una versión lista. Actualizar conserva tus listas, compras y preferencias.</p>
+        </section>
         <section class="card"><h2>Administrar</h2>
           <div id="manage-links"></div>
         </section>

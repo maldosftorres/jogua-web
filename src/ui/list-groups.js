@@ -48,6 +48,7 @@ export function shopGroups(state,data,settle) {
     const shop = picker('Comercio',data.stores.filter(r => r.active || r.id === item.storeId),'Sin comercio',item.storeId);
     listen(shop.select,'change',async () => { await settle(); await moveLine(state.list.id,item.id,shop.select.value || null); location.reload(); });
     const unitPrice = el('label','','Precio por unidad (Gs.)'), unitInput = el('input');
+    unitInput.dataset.updateDraft = '';
     unitInput.inputMode = 'numeric'; unitInput.value = item.unitPricePyg ?? ''; unitPrice.append(unitInput);
     const calculate = iconOnly(el('button','secondary','Aplicar precio unitario'),'calculator'); calculate.type = 'button';
     listen(calculate,'click',async () => {

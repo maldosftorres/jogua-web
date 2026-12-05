@@ -73,6 +73,7 @@ export async function shopping() {
     await saveQueue;
     if (container.querySelector(':invalid,[data-save-error]')) throw new Error('Corregí los cambios pendientes antes de continuar.');
   }
+  window.addEventListener('jogua-before-update',event => event.detail.waitUntil(settle()));
   listActions(state.list,settle);
   function save(item, change, field, row, remember = true) {
     pending++;

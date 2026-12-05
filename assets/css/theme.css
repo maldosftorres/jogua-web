@@ -100,3 +100,7 @@ button.appearance-switch[role=switch]::before { display:none }
 .appearance-switch[aria-checked=true] .switch-track::after { left:23px }
 :root[data-theme=dark] .appearance-switch[aria-checked=true] .switch-track { background:#79dfc5 }
 :root[data-theme=dark] .appearance-switch[aria-checked=true] .switch-track::after { background:#10243b }
+
+.update-notice { border:2px solid var(--blue) }
+.update-notice h2 { margin-top:0 }
+#update-progress { max-width:28rem }

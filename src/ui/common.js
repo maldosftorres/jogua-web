@@ -33,8 +33,8 @@ export function report(error) {
 }
 export function listen(node, event, fn) {
   node.addEventListener(event, async e => {
-    if (event === 'submit' || event === 'click') node.dataset.saving = 'true';
-    try { for (const box of document.querySelectorAll('#error,[data-dialog-error]')) box.hidden = true; await fn(e); } catch (error) { report(error); } finally { delete node.dataset.saving; }
+    node.dataset.saving = 'true';
+    try { for (const box of document.querySelectorAll('#error,[data-dialog-error]')) box.hidden = true; await fn(e); if (event === 'submit') window.dispatchEvent(new CustomEvent('jogua-form-saved',{detail:node})); } catch (error) { report(error); } finally { delete node.dataset.saving; }
   });
 }
 export function linkRow(href, glyph, title, subtitle) {
@@ -70,28 +70,4 @@ export function initShell() {
   window.addEventListener('jogua-db-blocked', () => report(new Error('Cerrá las otras pestañas de Joguá y volvé a abrir la aplicación.')));
   window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
   for (const node of document.querySelectorAll('[data-action-icon]')) iconOnly(node,node.dataset.actionIcon);
-}
-export function setupOffline() {
-  const note = $('#offline');
-  if (!('serviceWorker' in navigator)) { note.textContent = 'Modo sin conexión no disponible'; return; }
-  let waiting = false;
-  const show = () => { note.textContent = (navigator.onLine ? 'Disponible sin conexión' : 'Estás sin conexión')+(waiting ? ' · Actualización lista: cerrá todas las pestañas de Joguá y volvé a abrir.' : ''); };
-  navigator.serviceWorker.register(url('sw.js')).then(reg => {
-    const observe = () => {
-      const worker = reg.installing;
-      worker?.addEventListener('statechange',() => {
-        if (worker.state === 'installed' && navigator.serviceWorker.controller) { waiting = true; show(); }
-      });
-    };
-    waiting = Boolean(reg.waiting);
-    reg.addEventListener('updatefound',observe); observe();
-    const installing = reg.installing;
-    installing?.addEventListener('statechange', () => {
-      if (installing.state === 'redundant' && !reg.active) note.textContent = 'Preparación offline incompleta. Volvé a abrir con conexión.';
-    });
-    return navigator.serviceWorker.ready;
-  }).then(() => {
-
-    show(); window.addEventListener('online', show); window.addEventListener('offline', show);
-  }).catch(() => { note.textContent = 'Preparación offline incompleta'; });
 }

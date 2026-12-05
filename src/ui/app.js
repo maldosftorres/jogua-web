@@ -1,4 +1,5 @@
-import { $, icon, initShell, report, setupOffline } from './common.js';
+import { $, icon, initShell, report } from './common.js';
+import { setupOffline } from './updates.js';
 import { home } from './home.js';
 import { shopping } from './list.js';
 import { catalogPage } from './catalog.js';

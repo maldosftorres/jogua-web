@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const prefix = 'jogua:' + new URL(scope).pathname + ':';
-const release = 'v1.0.0-rc5';
+const release = 'v1.0.0-rc6';
 const cacheName = prefix + release;
 const files = [
   'assets/css/app.css',
@@ -64,13 +64,26 @@ const files = [
   'src/ui/list.js',
   'src/ui/new-list.js',
   'src/ui/settings.js',
-  'src/ui/theme-init.js'
+  'src/ui/theme-init.js',
+  'src/ui/updates.js'
 ];
 const assets = new Set(files.map(path => new URL(path,scope).href));
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
     await cache.addAll([...assets].map(href => new Request(href,{ cache:'reload' })));
+  })());
+});
+// Only an explicit request from the sole open app window can activate a waiting version.
+self.addEventListener('message',event => {
+  if (event.data?.type !== 'JOGUA_APPLY_UPDATE' || !event.ports[0] || !event.source?.url?.startsWith(scope)) return;
+  event.waitUntil((async () => {
+    const clients = (await self.clients.matchAll({type:'window',includeUncontrolled:true})).filter(client => client.url.startsWith(scope));
+    if (clients.length !== 1 || clients[0].id !== event.source.id) {
+      event.ports[0].postMessage({ok:false,reason:'other-windows'}); return;
+    }
+    event.ports[0].postMessage({ok:true});
+    await self.skipWaiting();
   })());
 });
 self.addEventListener('activate', event => {
