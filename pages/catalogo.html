@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es-PY">
+  <head>
+    <meta name="jogua-release" content="v1.0.0-rc1">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#07549b">
+    <title>Catálogos · Joguá</title>
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" href="../assets/img/icon-192.png">
+    <link rel="apple-touch-icon" href="../assets/img/icon-192.png">
+    <link rel="stylesheet" href="../assets/css/app.css">
+    <link rel="stylesheet" href="../assets/css/compras.css">
+    <script type="module" src="../src/ui/app.js"></script>
+  </head>
+  <body data-page="catalog">
+    <a class="skip" href="#content">Saltar al contenido</a>
+    <header class="site-head"></header>
+    <main id="content" inert aria-busy="true">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Catálogos</h1>
+          <p>Organizá los productos y medios de pago de tus compras.</p>
+        </div>
+        <img src="../assets/img/bolsa.png" alt="" class="hero-bag">
+      </div>
+      <div class="content">
+        <p id="error" class="error" role="alert" hidden></p>
+        <noscript>Activá JavaScript para usar Joguá.</noscript>
+        <section class="card">
+          <div class="chips" id="catalog-tabs" aria-label="Catálogos"></div>
+          <div class="section-head"><h2 id="records-heading">Catálogo</h2><span class="pill" id="count"></span></div>
+          <div class="filters">
+            <label>Buscar<input type="search" id="record-search"></label>
+            <label class="inline-check"><input type="checkbox" id="inactive">Incluir inactivos</label>
+          </div>
+          <div id="records"></div>
+        </section>
+        <section class="card">
+          <h2 id="editor-heading">Agregar registro</h2>
+          <form id="record-form">
+            <div class="form-grid" id="record-fields"></div>
+            <div class="buttons"><button type="submit">Guardar</button><button type="button" class="secondary" id="cancel-edit" hidden>Cancelar edición</button></div>
+            <p id="record-status" role="status"></p>
+          </form>
+        </section>
+        <footer>
+          <span class="offline-dot"></span>
+          <span id="offline" role="status">Preparando uso sin conexión…</span>
+        </footer>
+      </div>
+    </main>
+    <nav aria-label="Navegación principal"></nav>
+  </body>
+</html>

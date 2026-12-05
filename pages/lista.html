@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es-PY">
+  <head>
+    <meta name="jogua-release" content="v1.0.0-rc1">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#07549b">
+    <title>Mi lista · Joguá</title>
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" href="../assets/img/icon-192.png">
+    <link rel="apple-touch-icon" href="../assets/img/icon-192.png">
+    <link rel="stylesheet" href="../assets/css/app.css">
+    <link rel="stylesheet" href="../assets/css/compras.css">
+    <script type="module" src="../src/ui/app.js"></script>
+  </head>
+  <body data-page="list">
+    <a class="skip" href="#content">Saltar al contenido</a>
+    <header class="site-head"></header>
+    <main id="content" inert aria-busy="true">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Mi lista</h1>
+          <p>Anotá los importes mientras recorrés el súper.</p>
+        </div>
+        <img src="../assets/img/bolsa.png" alt="" class="hero-bag">
+      </div>
+      <div class="content">
+        <p id="error" class="error" role="alert" hidden></p>
+        <noscript>Activá JavaScript para usar Joguá.</noscript>
+        <section id="no-list" class="card" hidden>
+          <h2>Tu primera lista</h2>
+          <p>Creá una lista o importá tu plantilla para empezar a cargar productos.</p>
+          <div class="buttons">
+            <button id="new">Nueva lista</button>
+            <a class="button secondary" href="./mas.html">Importar plantilla</a>
+          </div>
+        </section>
+        <div id="shopping" hidden>
+          <section class="card">
+            <div class="section-head">
+              <h2 id="list-name"></h2>
+              <span class="pill" id="progress"></span>
+            </div>
+            <label>Buscar producto
+              <input id="search" type="search" placeholder="Nombre del producto">
+            </label>
+            <div class="chips" id="category-filter" aria-label="Filtrar por categoría"></div>
+            <div class="row-buttons"><label class="inline-check"><input id="supermarket" type="checkbox">Modo supermercado</label>
+              <label class="inline-check"><input id="hide-bought" type="checkbox">Ocultar marcados</label><button id="undo" class="secondary" disabled>Deshacer</button></div>
+            <div id="items"></div>
+            <p id="no-items" class="muted"></p>
+          </section>
+          <section class="card">
+            <h2>Agregar producto</h2>
+            <form id="add-line" class="add-form">
+              <label>Desde el catálogo<select name="productId"></select></label>
+              <label>Comercio<select name="storeId"></select></label>
+              <label>Producto
+                <input required name="product" maxlength="120" placeholder="Ej. Arroz">
+              </label>
+              <label>Cantidad
+                <input name="quantity" maxlength="80" placeholder="Ej. 1 kg">
+              </label>
+              <button>Agregar</button>
+            </form>
+          </section>
+          <section id="summary" class="card totals">
+            <div class="section-head">
+              <h2>Resumen de la lista</h2>
+              <select id="scope" aria-label="Productos incluidos en el resumen">
+                <option value="all">Planificados</option>
+                <option value="bought">Marcados</option>
+              </select>
+            </div>
+            <dl id="breakdown"></dl>
+            <p id="partial" class="muted"></p>
+            <p id="saved" role="status"></p>
+            <button id="close-list" type="button">Finalizar compra</button>
+          </section>
+          <section class="card"><details><summary>Opciones de la lista</summary>
+            <form id="list-options" class="form-grid"><label>Nombre<input name="name" required maxlength="120"></label>
+              <label>Fecha de compra<input name="date" type="date" required></label><button>Guardar cambios</button></form>
+            <div class="buttons"><button id="repeat" class="secondary">Duplicar lista</button><button id="archive" class="secondary">Archivar lista</button></div>
+          </details></section>
+          <a class="running" href="#summary">
+            <span id="running-label"></span>
+            <strong id="running-total"></strong>
+          </a>
+        </div>
+        <dialog id="close-dialog" aria-labelledby="close-title"><h2 id="close-title">Revisar compra</h2>
+          <label>Fecha del comprobante<input id="purchase-date" type="date" required></label>
+          <div id="close-preview"></div><p id="close-error" role="alert"></p>
+          <div class="buttons"><button id="confirm-close">Confirmar y cerrar</button><button class="secondary" id="cancel-close">Seguir comprando</button></div>
+        </dialog>
+        <dialog id="new-dialog" aria-labelledby="new-title">
+          <form id="new-form">
+            <h2 id="new-title">Nueva lista</h2>
+            <label>Nombre de la lista
+              <input name="name" required maxlength="120" placeholder="Ej. Compra del miércoles">
+            </label>
+            <label>Empezar desde
+              <select name="template">
+                <option value="">Lista vacía</option>
+              </select>
+            </label>
+            <div class="buttons">
+              <button type="button" class="secondary" id="cancel">Cancelar</button>
+              <button>Crear lista</button>
+            </div>
+            <p id="form-error" role="alert"></p>
+          </form>
+        </dialog>
+        <footer>
+          <span class="offline-dot"></span>
+          <span id="offline" role="status">Preparando uso sin conexión…</span>
+        </footer>
+      </div>
+    </main>
+    <nav aria-label="Navegación principal"></nav>
+  </body>
+</html>

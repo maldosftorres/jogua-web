@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es-PY">
+  <head>
+    <meta name="jogua-release" content="v1.0.0-rc1">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#07549b">
+    <title>Compras del súper · Joguá</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/img/icon-192.png">
+    <link rel="apple-touch-icon" href="./assets/img/icon-192.png">
+    <link rel="stylesheet" href="./assets/css/app.css">
+    <link rel="stylesheet" href="./assets/css/compras.css">
+    <script type="module" src="./src/ui/app.js"></script>
+  </head>
+  <body data-page="home">
+    <a class="skip" href="#content">Saltar al contenido</a>
+    <header class="site-head"></header>
+    <main id="content" inert aria-busy="true">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Compras del súper</h1>
+          <p>Planificá tu compra y llevá la cuenta del ahorro.</p>
+        </div>
+        <img src="./assets/img/bolsa.png" alt="" class="hero-bag">
+      </div>
+      <div class="content">
+        <p id="error" class="error" role="alert" hidden></p>
+        <noscript>Activá JavaScript para usar Joguá.</noscript>
+        <section class="month-bar card">
+          <div class="metric">
+            <span class="icon-tile" data-icon="calendar"></span>
+            <div>
+              <small>Mes actual</small>
+              <strong id="month">—</strong>
+            </div>
+          </div>
+          <div class="metric mint">
+            <span data-icon="wallet"></span>
+            <div>
+              <small>Planificado del mes</small>
+              <strong id="estimate">—</strong>
+            </div>
+          </div>
+        </section>
+        <section>
+          <h2>Acciones rápidas</h2>
+          <div class="actions">
+            <button class="action primary" id="new" data-icon="plus">Nueva lista</button>
+            <a class="action green" href="./pages/descuentos.html" data-icon="tag">Descuentos</a>
+            <a class="action sky" href="./pages/catalogo.html" data-icon="basket">Productos</a>
+            <a class="action lavender" href="./pages/historial.html" data-icon="list">Historial</a>
+          </div>
+        </section>
+        <section class="card"><h2>Resumen del mes</h2>
+          <p id="budget-alert" class="warning" role="status"></p>
+          <div class="metrics"><div><span data-icon="wallet"></span><small>Gasto confirmado</small><strong id="spent"></strong></div>
+            <div><span data-icon="percent"></span><small>Reintegro pendiente</small><strong id="cashback"></strong></div>
+            <div><span data-icon="basket"></span><small>Presupuesto disponible</small><strong id="available"></strong></div></div>
+        </section>
+        <section class="card"><h2>Planificar mejor</h2><div class="buttons"><a class="button secondary" href="./pages/comparador.html">Comparar compras</a><a class="button secondary" href="./pages/topes.html">Mis topes</a><a class="button secondary" href="./pages/estadisticas.html">Estadísticas</a></div></section>
+        <section class="card" id="active" hidden>
+          <h2>Continuar compra</h2>
+          <div id="active-list"></div>
+        </section>
+        <section class="card">
+          <h2>Mis listas</h2>
+          <div id="recent">
+            <p class="muted">Cargando listas…</p>
+          </div>
+        </section>
+        <details class="card" id="archive-box" hidden><summary>Listas archivadas</summary><div id="archived-lists"></div></details>
+        <dialog id="new-dialog" aria-labelledby="new-title">
+          <form id="new-form">
+            <h2 id="new-title">Nueva lista</h2>
+            <label>Nombre de la lista
+              <input name="name" required maxlength="120" placeholder="Ej. Compra del miércoles">
+            </label>
+            <label>Empezar desde
+              <select name="template">
+                <option value="">Lista vacía</option>
+              </select>
+            </label>
+            <div class="buttons">
+              <button type="button" class="secondary" id="cancel">Cancelar</button>
+              <button>Crear lista</button>
+            </div>
+            <p id="form-error" role="alert"></p>
+          </form>
+        </dialog>
+        <footer>
+          <span class="offline-dot"></span>
+          <span id="offline" role="status">Preparando uso sin conexión…</span>
+        </footer>
+      </div>
+    </main>
+    <nav aria-label="Navegación principal"></nav>
+  </body>
+</html>

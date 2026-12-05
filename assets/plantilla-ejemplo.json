@@ -1,0 +1,6 @@
+{
+  "format": "jogua-template", "version": 1,
+  "name": "Compra de ejemplo",
+  "stores": [{"name":"Mercado de ejemplo","percent":10}],
+  "lines": [{"store":"Mercado de ejemplo","name":"Arroz","quantity":"1 kg","category":"Despensa"}]
+}

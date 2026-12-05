@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es-PY">
+  <head>
+    <meta name="jogua-release" content="v1.0.0-rc1">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#07549b">
+    <title>Más · Joguá</title>
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" href="../assets/img/icon-192.png">
+    <link rel="apple-touch-icon" href="../assets/img/icon-192.png">
+    <link rel="stylesheet" href="../assets/css/app.css">
+    <link rel="stylesheet" href="../assets/css/compras.css">
+    <script type="module" src="../src/ui/app.js"></script>
+  </head>
+  <body data-page="more">
+    <a class="skip" href="#content">Saltar al contenido</a>
+    <header class="site-head"></header>
+    <main id="content" inert aria-busy="true">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Más</h1>
+          <p>Plantillas y datos de este dispositivo.</p>
+        </div>
+        <img src="../assets/img/bolsa.png" alt="" class="hero-bag">
+      </div>
+      <div class="content">
+        <p id="error" class="error" role="alert" hidden></p>
+        <noscript>Activá JavaScript para usar Joguá.</noscript>
+        <section class="card"><h2>Administrar</h2>
+          <div id="manage-links"></div>
+        </section>
+        <section class="card"><h2>Presupuesto mensual</h2>
+          <form id="budget-form" class="buttons"><label>Límite mensual (Gs.)<input id="budget" inputmode="numeric" placeholder="Sin definir"></label><button>Guardar</button></form>
+          <p class="muted">El disponible descuenta los pagos en caja y suma los reintegros y devoluciones recibidos, atribuidos al mes de compra.</p><p id="budget-status" role="status"></p>
+        </section>
+        <section class="card"><h2>Avisos locales</h2>
+          <form id="alerts-form" class="form-grid">
+            <label>Avisar al consumir presupuesto (%)<input id="budgetPercent" type="number" min="1" max="100" placeholder="Desactivado"></label>
+            <label>Avisar al consumir un tope (%)<input id="capPercent" type="number" min="1" max="100" placeholder="Desactivado"></label>
+            <button>Guardar avisos</button>
+          </form>
+          <p class="muted">Los avisos aparecen al abrir Inicio, Estadísticas o Topes. Dejá un campo vacío para desactivarlo. No se envían notificaciones fuera de la aplicación.</p>
+          <p id="alerts-status" role="status"></p>
+        </section>
+        <section class="card"><h2>Copia de seguridad</h2>
+          <button type="button" id="export">Descargar respaldo JSON</button>
+          <label class="file-field">Restaurar desde un respaldo<input type="file" id="restore-file" accept=".json,application/json"></label>
+          <div id="restore-preview" hidden><p id="restore-summary"></p>
+            <button id="pre-backup" class="secondary">Descargar copia de los datos actuales</button>
+            <button id="restore" disabled>Reemplazar datos locales</button></div>
+          <p id="backup-status" role="status"></p>
+        </section>
+        <section class="card">
+          <div class="section-head">
+            <h2>Importar plantilla</h2>
+            <span class="icon-tile" data-icon="upload"></span>
+          </div>
+          <p>Elegí un archivo JSON para revisar sus productos, cantidades y porcentajes antes de guardarlo en este dispositivo.</p>
+          <label>Archivo de plantilla
+            <input type="file" id="file" accept=".json,application/json">
+          </label>
+          <a class="text-link" download href="../assets/plantilla-ejemplo.json">Descargar ejemplo de formato</a>
+        </section>
+        <section id="preview" class="card" hidden>
+          <h2 id="preview-name">Revisar plantilla</h2>
+          <p id="preview-summary"></p>
+          <h3>Tipo de beneficio</h3>
+          <div id="shop-review"></div>
+          <h3>Productos</h3>
+          <div id="line-review"></div>
+          <p>La lista empezará con los importes pendientes y todos los productos sin marcar.</p>
+          <button id="confirm">Confirmar importación</button>
+        </section>
+        <section class="card">
+          <h2>Uso sin conexión</h2>
+          <p>Después de la primera carga completa podés abrir Joguá desde este navegador o añadirlo a la pantalla de inicio.</p>
+        </section>
+        <footer>
+          <span class="offline-dot"></span>
+          <span id="offline" role="status">Preparando uso sin conexión…</span>
+        </footer>
+      </div>
+    </main>
+    <nav aria-label="Navegación principal"></nav>
+  </body>
+</html>

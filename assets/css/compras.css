@@ -1,0 +1,67 @@
+/* Catálogos, comprobantes y modo supermercado. */
+.form-grid, .filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .75rem;
+  align-items: end;
+}
+.form-grid button { justify-self: start }
+.stack { display: grid; gap: 1rem }
+.chips, .row-buttons, .days, .inline-check { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap }
+.chips { margin: .7rem 0 }
+button.chip, a.chip, .days label { background: #e9f4fa; color: var(--deep); border-radius: 12px; padding: .5rem .8rem; font-weight: 650; min-height: 44px; display: inline-flex; align-items: center }
+.chip[aria-pressed=true], .chip[aria-current=page] { background: var(--blue); color: white }
+.days { grid-column: 1/-1; border: 1px solid var(--line); border-radius: 12px; padding: .7rem }
+.days input { margin-right: .3rem }
+.inline-check { min-height: 44px }
+.metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem }
+.metrics div { padding: .25rem .7rem; border-inline-start: 2px solid var(--line); overflow-wrap: anywhere }
+.metrics strong { color: var(--deep); font-size: clamp(1rem,2.8vw,1.5rem) }
+.metrics div:last-child strong { color: var(--teal) }
+.catalog-row { display: flex; align-items: center; gap: .7rem; padding: .9rem 0; border-bottom: 1px solid var(--line) }
+.catalog-row:last-child { border: none }
+.row-buttons button { font-size: .87rem; padding: .35rem .65rem }
+button[role=switch][aria-checked=true] { color: #005244; background: #cbf1e8 }
+button[role=switch]::before { content: ''; display: inline-block; width: 1.75rem; height: 1rem; margin-right: .4rem; vertical-align: -.12rem; border-radius: 1rem; background: radial-gradient(circle at 28% 50%, white 0 27%, transparent 31%), #738399 }
+button[role=switch][aria-checked=true]::before { background: radial-gradient(circle at 72% 50%, white 0 27%, transparent 31%), #007d69 }
+.shop-group { margin-top: 1rem; padding: .8rem; border: 1px solid var(--line); border-radius: var(--radius) }
+.shop-group .section-head { margin: 0 }
+.shop-group h3 { margin: 0; color: var(--deep) }
+.group-lines { display: flex; flex-direction: column }
+.supermarket .group-lines .bought { order: 1 }
+.supermarket .hero { min-height: 78px }
+.supermarket .hero-copy { padding-block: .8rem }
+.supermarket .hero-copy p { display: none }
+details > summary { cursor: pointer; min-height: 44px; padding: .55rem 0; color: var(--deep); font-weight: 650 }
+.item { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; gap: .3rem .5rem }
+.item .amount { border-color: #b9d3e9; background: #f2f8ff; font-weight: 700 }
+.item-options { grid-column: 2/-1; justify-self: end; font-size: .88rem }
+.item-options[open] { width: 100% }
+.item-options summary { min-height: 44px }
+.receipt { margin: .7rem 0; border-top: 1px solid var(--line); padding: .45rem 0 }
+.receipt-line { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem; padding-bottom: .45rem; border-bottom: 1px solid var(--line) }
+.receipt-line small { flex-basis: 100% }
+.file-field { margin-top: 1rem }
+#close-list { width: 100%; margin-top: .8rem }
+#close-error { color: #9f2323 }
+@media (max-width: 600px) {
+  .catalog-row { flex-wrap: wrap }
+  .catalog-row .row-buttons { flex-basis: 100% }
+  .shop-group { padding: .55rem }
+  .item { grid-template-columns: 32px minmax(0,1fr) minmax(5rem,32%) }
+  .item input.amount { width: 100%; padding-inline: .35rem }
+  .metrics { grid-template-columns: 1fr }
+  .metrics div { display: flex; align-items: center; justify-content: space-between; gap: .45rem }
+}
+.benefit-month { box-shadow: var(--shadow); border: 1px solid #c1e6de }
+.metrics .icon { color: var(--teal) }
+@media (min-width: 601px) { .metrics small { margin-top: .35rem } }
+@media (max-width: 600px) { .metrics small { flex: 1 } }
+.qty-step { display: inline-flex; align-items: center; gap: .25rem; color: var(--deep) }
+.qty-step button { min-width: 44px; min-height: 44px; padding: .25rem; background: #ecf5fc; color: var(--deep); font-size: 1.05rem }
+.qty-step input { min-width: 0 }
+meter { display:block; width:100%; height:1rem; margin-bottom:.8rem; accent-color:var(--teal) }
+.total-row > strong, .total-row > dd { white-space:nowrap; flex-shrink:0 }
+select[multiple] { min-height:7rem }
+.stack { min-width:0 }
+.stack > *, .form-grid > * { min-width:0; overflow-wrap:anywhere }
