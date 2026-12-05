@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es-PY">
   <head>
-    <meta name="jogua-release" content="v1.0.0-rc1">
+    <meta name="jogua-release" content="v1.0.0-rc3">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#07549b">
@@ -9,8 +9,10 @@
     <link rel="manifest" href="../manifest.webmanifest">
     <link rel="icon" href="../assets/img/icon-192.png">
     <link rel="apple-touch-icon" href="../assets/img/icon-192.png">
+    <script src="../src/ui/theme-init.js"></script>
     <link rel="stylesheet" href="../assets/css/app.css">
     <link rel="stylesheet" href="../assets/css/compras.css">
+    <link rel="stylesheet" href="../assets/css/theme.css">
     <script type="module" src="../src/ui/app.js"></script>
   </head>
   <body data-page="catalog">
@@ -40,7 +42,7 @@
           <h2 id="editor-heading">Agregar registro</h2>
           <form id="record-form">
             <div class="form-grid" id="record-fields"></div>
-            <div class="buttons"><button type="submit">Guardar</button><button type="button" class="secondary" id="cancel-edit" hidden>Cancelar edición</button></div>
+            <div class="buttons"><button type="submit" data-action-icon="save">Guardar</button><button type="button" class="secondary" id="cancel-edit" hidden data-action-icon="close">Cancelar edición</button></div>
             <p id="record-status" role="status"></p>
           </form>
         </section>

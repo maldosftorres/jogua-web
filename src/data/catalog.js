@@ -3,6 +3,7 @@ import { label, keyOf } from '../domain/template.js';
 import { grossAmount, rateBps, benefitTypes } from '../domain/pricing.js';
 import { validDate } from '../domain/purchase.js';
 import { validatePolicy,limitIdentity } from '../domain/limits.js';
+import { normalizeRecord } from '../domain/text.js';
 
 export const tables = ['categories','stores','paymentMethods','products','promotions'];
 export function catalogs() {
@@ -44,7 +45,7 @@ export function catalogRecord(table, data) {
     validatePolicy(row);
     if (row.type === 'unverified' && row.capPyg !== null) throw new Error('Clasificá la promoción antes de asignar un tope.');
   }
-  return row;
+  return normalizeRecord(row,table);
 }
 export function saveRecord(table,id,data) {
   const fields = catalogRecord(table,data);

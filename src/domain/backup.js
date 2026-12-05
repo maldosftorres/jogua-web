@@ -14,7 +14,7 @@ function requireValue(ok, field) {
   if (!ok) throw new Error('Respaldo inválido. Revisá ' + field + '.');
 }
 export function validateBackup(backup,names) {
-  requireValue(backup?.format === 'jogua-backup' && [1,2,3].includes(backup.schemaVersion) && backup.currency === 'PYG' && stamp(backup.exportedAt),'el formato y la versión');
+  requireValue(backup?.format === 'jogua-backup' && [1,2,3,4].includes(backup.schemaVersion) && backup.currency === 'PYG' && stamp(backup.exportedAt),'el formato y la versión');
   const data = backup.data;
   requireValue(object(data) && Object.keys(data).length === names.length,'las colecciones');
   const ids = {};
@@ -169,6 +169,7 @@ export function validateBackup(backup,names) {
   for (const key of new Set(data.benefitLedger.map(row => row.key))) usedLimit(data.benefitLedger,key);
   for (const row of data.settings) {
     if (row.key === 'alerts') validateAlerts(row.value);
+    else if (row.key === 'catalogDefaults') requireValue(row.value === 1,'el catálogo inicial');
     else requireValue(row.key === 'monthlyBudget' && (row.value === null || money(row.value) && row.value <= maxGross),'el presupuesto');
   }
   return data;

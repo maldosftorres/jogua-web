@@ -1,14 +1,17 @@
-const formatter = new Intl.NumberFormat('es-PY', { maximumFractionDigits: 0 });
+const formatter = new Intl.NumberFormat('es-PY', { maximumFractionDigits: 0, useGrouping:true });
+export const moneyText = value => value == null || value === '' ? '' : formatter.format(grossAmount(value));
 export const pyg = value => value === null ? 'Pendiente' : 'Gs. ' + formatter.format(value);
 export const maxGross = 999_999_999_999;
 export const benefitTypes = ['unverified', 'direct', 'cashback'];
 
 export function grossAmount(value) {
   if (value === null || String(value).trim() === '') return null;
-  if (!/^\d+$/.test(String(value)) || Number(value) > maxGross) {
+  const text = String(value).trim();
+  const digits = text.replaceAll('.','');
+  if (!/^(?:\d+|\d{1,3}(?:\.\d{3})+)$/.test(text) || Number(digits) > maxGross) {
     throw new Error('Ingresá un importe entero entre 0 y ' + pyg(maxGross) + '.');
   }
-  return Number(value);
+  return Number(digits);
 }
 
 export function rateBps(value) {

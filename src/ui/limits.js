@@ -1,4 +1,4 @@
-import { $,el,listen } from './common.js';
+import { iconOnly,$,el,listen } from './common.js';
 import { options } from './catalog.js';
 import { limitsData,externalUsage,releaseUsage } from '../data/limits.js';
 import { businessDate,validDate } from '../domain/purchase.js';
@@ -40,7 +40,7 @@ export async function limitsPage() {
         const amountLabel = el('label','','Importe a liberar (Gs., máximo '+pyg(remaining)+')'), amount = el('input'); amount.inputMode = 'numeric'; amount.required = true; amountLabel.append(amount);
         const noteLabel = el('label','','Motivo'), note = el('input'); note.required = true; note.maxLength = 500; noteLabel.append(note);
         const allowedLabel = el('label','inline-check','Confirmo que las condiciones permiten liberar este consumo'), allowed = el('input'); allowed.type = 'checkbox'; allowed.required = true; allowedLabel.prepend(allowed);
-        const button = el('button','','Guardar ajuste'); form.append(amountLabel,noteLabel,allowedLabel,button); details.append(form); article.append(details);
+        const button = iconOnly(el('button','','Guardar ajuste'),'save'); form.append(amountLabel,noteLabel,allowedLabel,button); details.append(form); article.append(details);
         listen(form,'submit',async e => { e.preventDefault(); button.disabled = true;
           try { await releaseUsage(row.id,amount.value,note.value,allowed.checked); data = await limitsData(); render(); $('#limit-status').textContent = 'Ajuste registrado.'; }
           finally { button.disabled = false; }

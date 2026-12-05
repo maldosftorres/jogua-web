@@ -1,3 +1,4 @@
+import { setupInputs } from './inputs.js';
 export const root = new URL('../../', import.meta.url);
 export const url = path => new URL(path, root).href;
 export const listUrl = id => url('pages/lista.html?id=' + encodeURIComponent(id));
@@ -16,6 +17,12 @@ export function icon(name) {
   use.setAttribute('href',url('assets/img/icons.svg#' + name));
   svg.append(use);
   return svg;
+}
+export function iconOnly(node,glyph,label = node.getAttribute('aria-label') || node.textContent.trim()) {
+  node.classList.add('icon-button');
+  node.setAttribute('aria-label',label); node.title = label;
+  node.replaceChildren(icon(glyph));
+  return node;
 }
 export function report(error) {
   const box = $('#error');
@@ -38,6 +45,7 @@ export function linkRow(href, glyph, title, subtitle) {
   return link;
 }
 export function initShell() {
+  setupInputs();
   const routes = [['home','Inicio','index.html','home'],['list','Lista','pages/lista.html','list'],
     ['benefits','Descuentos','pages/descuentos.html','tag'],['more','Más','pages/mas.html','grid']];
   const head = $('.site-head');
@@ -46,6 +54,13 @@ export function initShell() {
   brand.prepend(icon('cart'));
   const headerInner = el('div','head-inner');
   headerInner.append(brand);
+  const theme = el('button','theme-toggle'); theme.type = 'button';
+  const showTheme = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    iconOnly(theme,dark ? 'sun' : 'moon',dark ? 'Activar modo claro' : 'Activar modo oscuro');
+  };
+  theme.addEventListener('click',() => window.dispatchEvent(new Event('jogua-toggle-theme')));
+  window.addEventListener('jogua-theme-change',showTheme); showTheme(); headerInner.append(theme);
   head.append(headerInner);
   const nav = $('nav');
   for (const [id,title,path,glyph] of routes) {
@@ -56,6 +71,7 @@ export function initShell() {
   }
   window.addEventListener('jogua-db-blocked', () => report(new Error('Cerrá las otras pestañas de Joguá y volvé a abrir la aplicación.')));
   window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+  for (const node of document.querySelectorAll('[data-action-icon]')) iconOnly(node,node.dataset.actionIcon);
 }
 export function setupOffline() {
   const note = $('#offline');

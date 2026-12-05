@@ -22,7 +22,7 @@ export function reason(rule, item, date) {
   if (rule.excludedProductIds?.includes(item.productId)) return 'Producto excluido';
   if (rule.calculation === 'multibuy') {
     const parsed = quantity(item.qtyText ?? '');
-    if (item.pricingMode !== 'unit' || item.unitPricePyg == null || !Number.isInteger(parsed.qty) || !/^(unidades?|paquetes?|tiras?)$/.test(parsed.unit ?? '')) return 'Esta oferta requiere cantidad entera con unidad y precio unitario';
+    if (item.pricingMode !== 'unit' || item.unitPricePyg == null || !Number.isInteger(parsed.qty) || !/^(unidad(?:es)?|paquetes?|tiras?)$/.test(parsed.unit ?? '')) return 'Esta oferta requiere cantidad entera con unidad y precio unitario';
   }
   if ((rule.validFrom && date < rule.validFrom) || (rule.validTo && date > rule.validTo)) return 'Fuera de vigencia';
   if (rule.weekdays?.length && !rule.weekdays.includes(new Date(date + 'T12:00:00Z').getUTCDay())) return 'Otro día de la semana';
@@ -192,8 +192,8 @@ export function checkout(items, rules, date, ledger = []) {
   return result;
 }
 export function receivedAmount(value, expected) {
-  const amount = Number(value);
-  if (!/^\d+$/.test(String(value)) || !Number.isSafeInteger(amount) || amount > expected) {
+  const amount = grossAmount(value);
+  if (amount === null || amount > expected) {
     throw new Error('El total recibido debe estar entre cero y el reintegro esperado.');
   }
   return amount;

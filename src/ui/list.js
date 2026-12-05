@@ -10,6 +10,7 @@ import { options } from './catalog.js';
 import { listActions,historyUrl } from './checkout.js';
 import { shopGroups } from './list-groups.js';
 import { benefitLabel } from './benefits.js';
+import { quantityInput,formatMoneyInput } from './inputs.js';
 
 export async function shopping() {
   const { lists, templates } = await overview();
@@ -84,13 +85,16 @@ export async function shopping() {
       if (remember && before !== change[key]) {
         undo = () => {
           if (key === 'purchased') field.checked = before;
-          else field.value = before ?? '';
+          else { field.value = before ?? ''; if (key === 'grossPyg') formatMoneyInput(field); }
           save(item,reversal,field,row,false);
         };
         $('#undo').disabled = false;
       }
       Object.assign(item,stored);
-      if (key === 'qtyText' && item.pricingMode === 'unit') row.querySelector('.amount').value = item.grossPyg ?? '';
+      if (key === 'qtyText' && item.pricingMode === 'unit') {
+        row.querySelector('.amount').value = item.grossPyg ?? '';
+        formatMoneyInput(row.querySelector('.amount'));
+      }
       row.classList.toggle('bought',item.purchased);
       summary(); filter();
       field.removeAttribute('data-save-error');
@@ -155,6 +159,7 @@ export async function shopping() {
   });
   listen($('#search'),'input',filter);
   const form = $('#add-line');
+  quantityInput(form.elements.quantity);
   options(form.elements.productId,data.products.filter(r => r.active),'Producto manual');
   options(form.elements.storeId,data.stores.filter(r => r.active),'Sin comercio');
   listen(form.elements.productId,'change',() => {
@@ -166,7 +171,7 @@ export async function shopping() {
   });
   listen(form,'submit',async event => {
     event.preventDefault();
-    const button = form.querySelector('button'); button.disabled = true;
+    const button = form.querySelector('button[type=submit]'); button.disabled = true;
     try {
       await saveQueue;
       await addLine(id,form.elements.product.value,form.elements.quantity.value.trim(),{productId:form.elements.productId.value,storeId:form.elements.storeId.value});

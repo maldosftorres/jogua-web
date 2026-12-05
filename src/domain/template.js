@@ -17,7 +17,7 @@ export function usualQuantity(product) {
   return product?.originalQtyText ?? '';
 }
 export function quantity(text) {
-  const match = /^(\d+(?:[.,]\d+)?|1\/2)\s*(kg|k|g|ml|l|tiras?|unidades?|paquetes?)?$/i.exec(text.trim());
+  const match = /^(\d+(?:[.,]\d+)?|1\/2)\s*(kg|k|g|ml|l|tiras?|unidad(?:es)?|paquetes?)?$/i.exec(text.trim());
   if (!match) return { qty: null, unit: null };
   const qty = match[1] === '1/2' ? 0.5 : Number(match[1].replace(',', '.'));
   if (!Number.isFinite(qty)) return { qty: null, unit: null };

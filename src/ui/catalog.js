@@ -1,5 +1,5 @@
 import { catalogs,saveRecord,setActive,catalogRecord } from '../data/catalog.js';
-import { $,el,icon,listen,url } from './common.js';
+import { $,el,icon,iconOnly,listen,url } from './common.js';
 import { typeNames,benefitLabel } from './benefits.js';
 import { productPrices,historyData } from '../data/purchases.js';
 import { businessDate,quote,amountFromUnit } from '../domain/purchase.js';
@@ -7,6 +7,7 @@ import { pyg } from '../domain/pricing.js';
 import { usualQuantity } from '../domain/template.js';
 import { calculationNames,periodNames } from '../domain/limits.js';
 import { limitsData } from '../data/limits.js';
+import { quantityInput,formatMoneyInput } from './inputs.js';
 
 const titles = { products:'Productos',categories:'Categorías',stores:'Supermercados',paymentMethods:'Medios de pago',promotions:'Promociones' };
 const singular = { products:'producto',categories:'categoría',stores:'supermercado',paymentMethods:'medio de pago',promotions:'regla' };
@@ -20,6 +21,8 @@ export function options(select, rows, empty, value = '') {
 }
 function button(title,fn) {
   const btn = el('button','secondary',title);
+  const glyphs = {Editar:'edit',Duplicar:'copy',Archivar:'archive',Recuperar:'restore',Activa:'pause',Inactiva:'play'};
+  iconOnly(btn,glyphs[title]);
   btn.type = 'button';
   listen(btn,'click',fn);
   return btn;
@@ -108,10 +111,10 @@ export async function catalogPage(table = new URL(location.href).searchParams.ge
     if (table === 'products') {
       choose('Categoría','categoryId','categories',row.categoryId,'Sin categoría');
       choose('Comercio habitual','preferredStoreId','stores',row.preferredStoreId,'Sin preferencia');
-      field('Cantidad habitual','qtyText',usualQuantity(row));
+      quantityInput(field('Cantidad habitual','qtyText',usualQuantity(row)));
     }
     if (table === 'paymentMethods') {
-      field('Tipo','type',row.type || 'Efectivo',['Efectivo','Débito','Crédito','Transferencia','Otro'].map(v => [v,v]));
+      field('Tipo','type',row.type?.toUpperCase() || 'EFECTIVO',['EFECTIVO','DÉBITO','CRÉDITO','TRANSFERENCIA','OTRO'].map(v => [v,v]));
       field('Banco (opcional)','bankName',row.bankName);
     }
     if (promo) {
@@ -164,17 +167,21 @@ export async function catalogPage(table = new URL(location.href).searchParams.ge
     return {...Object.fromEntries(formData),active:editing ? data[table].find(r => r.id === editing).active : true,weekdays:formData.getAll('day').map(Number),productIds:formData.getAll('productIds'),excludedProductIds:formData.getAll('excludedProductIds')};
   }
   if (promo) {
+    quantityInput($('#simulation-quantity'));
     listen($('#simulate'),'click',async () => {
       const rule = {...catalogRecord(table,values()),id:editing || 'preview'};
       const item = {id:'line',grossPyg:$('#simulation-amount').value,promotionId:rule.id,categoryId:rule.categoryId,
         storeId:rule.storeIds[0],paymentMethodId:rule.paymentMethodIds[0]};
       item.productId = rule.productIds[0];
       if (rule.calculation === 'multibuy') {
+        const invalid = $('#simulation-quantity').closest('fieldset').querySelector(':invalid');
+        if (invalid) { invalid.reportValidity(); throw new Error('Corregí la cantidad antes de simular.'); }
         item.qtyText = $('#simulation-quantity').value;
         item.pricingMode = 'unit'; item.unitPricePyg = $('#simulation-unit').value;
         item.grossPyg = amountFromUnit(item.qtyText,item.unitPricePyg);
         if (item.grossPyg === null) throw new Error('Ingresá el precio unitario.');
         $('#simulation-amount').value = item.grossPyg;
+        formatMoneyInput($('#simulation-amount'));
       }
       if (item.grossPyg === '') throw new Error('Ingresá el importe para simular.');
       const result = quote([item],new Map([[rule.id,rule]]),$('#simulation-date').value,(await limitsData()).ledger);

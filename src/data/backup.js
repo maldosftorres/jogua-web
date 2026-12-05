@@ -8,7 +8,7 @@ async function snapshot(store) {
 }
 export async function exportBackup() {
   const data = await transaction(storeNames,'readonly',snapshot);
-  return { format:'jogua-backup',schemaVersion:3,exportedAt:new Date().toISOString(),currency:'PYG',data };
+  return { format:'jogua-backup',schemaVersion:4,exportedAt:new Date().toISOString(),currency:'PYG',data };
 }
 export const inspectBackup = backup => validateBackup(backup,storeNames);
 export function restoreBackup(backup,previous) {

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es-PY">
   <head>
-    <meta name="jogua-release" content="v1.0.0-rc1">
+    <meta name="jogua-release" content="v1.0.0-rc3">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#07549b">
@@ -9,8 +9,10 @@
     <link rel="manifest" href="../manifest.webmanifest">
     <link rel="icon" href="../assets/img/icon-192.png">
     <link rel="apple-touch-icon" href="../assets/img/icon-192.png">
+    <script src="../src/ui/theme-init.js"></script>
     <link rel="stylesheet" href="../assets/css/app.css">
     <link rel="stylesheet" href="../assets/css/compras.css">
+    <link rel="stylesheet" href="../assets/css/theme.css">
     <script type="module" src="../src/ui/app.js"></script>
   </head>
   <body data-page="list">
@@ -31,7 +33,7 @@
           <h2>Tu primera lista</h2>
           <p>Creá una lista o importá tu plantilla para empezar a cargar productos.</p>
           <div class="buttons">
-            <button id="new">Nueva lista</button>
+            <button id="new" data-action-icon="plus">Nueva lista</button>
             <a class="button secondary" href="./mas.html">Importar plantilla</a>
           </div>
         </section>
@@ -46,7 +48,7 @@
             </label>
             <div class="chips" id="category-filter" aria-label="Filtrar por categoría"></div>
             <div class="row-buttons"><label class="inline-check"><input id="supermarket" type="checkbox">Modo supermercado</label>
-              <label class="inline-check"><input id="hide-bought" type="checkbox">Ocultar marcados</label><button id="undo" class="secondary" disabled>Deshacer</button></div>
+              <label class="inline-check"><input id="hide-bought" type="checkbox">Ocultar marcados</label><button id="undo" class="secondary" disabled data-action-icon="undo">Deshacer</button></div>
             <div id="items"></div>
             <p id="no-items" class="muted"></p>
           </section>
@@ -61,7 +63,7 @@
               <label>Cantidad
                 <input name="quantity" maxlength="80" placeholder="Ej. 1 kg">
               </label>
-              <button>Agregar</button>
+              <button type="submit" data-action-icon="plus">Agregar</button>
             </form>
           </section>
           <section id="summary" class="card totals">
@@ -75,12 +77,12 @@
             <dl id="breakdown"></dl>
             <p id="partial" class="muted"></p>
             <p id="saved" role="status"></p>
-            <button id="close-list" type="button">Finalizar compra</button>
+            <button id="close-list" type="button" data-action-icon="check">Finalizar compra</button>
           </section>
           <section class="card"><details><summary>Opciones de la lista</summary>
             <form id="list-options" class="form-grid"><label>Nombre<input name="name" required maxlength="120"></label>
-              <label>Fecha de compra<input name="date" type="date" required></label><button>Guardar cambios</button></form>
-            <div class="buttons"><button id="repeat" class="secondary">Duplicar lista</button><button id="archive" class="secondary">Archivar lista</button></div>
+              <label>Fecha de compra<input name="date" type="date" required></label><button data-action-icon="save">Guardar cambios</button></form>
+            <div class="buttons"><button id="repeat" class="secondary" data-action-icon="copy">Duplicar lista</button><button id="archive" class="secondary" data-action-icon="archive">Archivar lista</button></div>
           </details></section>
           <a class="running" href="#summary">
             <span id="running-label"></span>
@@ -90,7 +92,7 @@
         <dialog id="close-dialog" aria-labelledby="close-title"><h2 id="close-title">Revisar compra</h2>
           <label>Fecha del comprobante<input id="purchase-date" type="date" required></label>
           <div id="close-preview"></div><p id="close-error" role="alert"></p>
-          <div class="buttons"><button id="confirm-close">Confirmar y cerrar</button><button class="secondary" id="cancel-close">Seguir comprando</button></div>
+          <div class="buttons"><button id="confirm-close" data-action-icon="check">Confirmar y cerrar</button><button class="secondary" id="cancel-close" data-action-icon="close">Seguir comprando</button></div>
         </dialog>
         <dialog id="new-dialog" aria-labelledby="new-title">
           <form id="new-form">
@@ -104,8 +106,8 @@
               </select>
             </label>
             <div class="buttons">
-              <button type="button" class="secondary" id="cancel">Cancelar</button>
-              <button>Crear lista</button>
+              <button type="button" class="secondary" id="cancel" data-action-icon="close">Cancelar</button>
+              <button data-action-icon="plus">Crear lista</button>
             </div>
             <p id="form-error" role="alert"></p>
           </form>

@@ -1,3 +1,5 @@
+import { normalizeRecord } from '../domain/text.js';
+
 const schema = {
   categories: ['nameKey'], products: ['categoryId', 'preferredStoreId'], stores: ['nameKey'],
   paymentMethods: ['bankName'], promotions: ['validTo'], templates: ['sourceHash'],
@@ -10,7 +12,7 @@ let connection;
 export function openDatabase() {
   if (connection) return connection;
   connection = new Promise((resolve, reject) => {
-    const request = indexedDB.open('jogua-db', 1);
+    const request = indexedDB.open('jogua-db', 2);
     request.onblocked = () => window.dispatchEvent(new Event('jogua-db-blocked'));
     request.onerror = () => { connection = undefined; reject(request.error); };
     request.onupgradeneeded = event => {
@@ -18,6 +20,16 @@ export function openDatabase() {
         for (const [name, indexes] of Object.entries(schema)) {
           const store = request.result.createObjectStore(name, { keyPath: name === 'settings' ? 'key' : 'id' });
           for (const index of indexes) store.createIndex(index, index, { unique: ['nameKey','sourceHash'].includes(index) });
+        }
+      }
+      if (event.oldVersion < 2) {
+        for (const name of storeNames) {
+          const cursor = request.transaction.objectStore(name).openCursor();
+          cursor.onsuccess = () => {
+            if (!cursor.result) return;
+            cursor.result.update(normalizeRecord(cursor.result.value,name));
+            cursor.result.continue();
+          };
         }
       }
     };
@@ -44,7 +56,14 @@ export async function transaction(names, mode, action) {
   });
   finished.catch(() => {});
   try {
-    const value = await action(name => tx.objectStore(name));
+    const value = await action(name => {
+      const target = tx.objectStore(name);
+      return new Proxy(target,{get(store,key) {
+        if (key === 'put' || key === 'add') return row => store[key](normalizeRecord(row,name));
+        const member = store[key];
+        return typeof member === 'function' ? member.bind(store) : member;
+      }});
+    });
     await finished;
     return value;
   } catch (error) {

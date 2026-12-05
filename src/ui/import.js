@@ -2,6 +2,7 @@ import { parseTemplate, quantityWarning, keyOf, validateReview } from '../domain
 import { fingerprint, importTemplate } from '../data/import-template.js';
 import { $, el, listen, listUrl } from './common.js';
 import { typeNames } from './benefits.js';
+import { quantityInput } from './inputs.js';
 
 export function importer() {
   let preview, hash, selection = 0;
@@ -37,6 +38,7 @@ export function importer() {
       input.addEventListener('input',() => { line.qtyText = input.value; warning.textContent = quantityWarning(line.qtyText); });
       include.addEventListener('change',() => { line.included = include.checked; input.disabled = !line.included; summary(); });
       row.append(toggle,copy,field); lines.append(row);
+      quantityInput(input);
     }
     summary(); $('#preview').hidden = false;
   }
@@ -52,6 +54,8 @@ export function importer() {
     preview = parsed; hash = signature; show();
   });
   listen($('#confirm'),'click',async () => {
+    const invalid = $('#line-review').querySelector(':invalid');
+    if (invalid) { invalid.reportValidity(); throw new Error('Corregí las cantidades antes de importar.'); }
     validateReview(preview);
     $('#confirm').disabled = true; $('#file').disabled = true;
     try {

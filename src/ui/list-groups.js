@@ -1,6 +1,6 @@
-import { $,el,listen } from './common.js';
+import { iconOnly,$,el,listen } from './common.js';
 import { options } from './catalog.js';
-import { quantity } from '../domain/template.js';
+import { quantityInput } from './inputs.js';
 import { configureGroup,moveLine,removeLine,updateLine } from '../data/shopping.js';
 
 function picker(title,rows,empty,value) {
@@ -27,7 +27,7 @@ export function shopGroups(state,data,settle) {
     const promo = picker('Promoción',available,'Sin promoción',item.promotionId);
     if (mixed) { payments.select.selectedIndex = -1; promo.select.selectedIndex = -1; }
     const extra = picker('Reintegro acumulable (opcional)',available.filter(r => r.type === 'cashback'),'Sin reintegro adicional',mixed ? null : item.secondaryPromotionId);
-    const save = el('button','secondary','Aplicar al comercio');
+    const save = iconOnly(el('button','secondary','Aplicar al comercio'),'check');
     form.append(payments.label,promo.label,extra.label,save); details.append(form); wrapper.append(details);
     listen(form,'submit',async e => {
       e.preventDefault(); save.disabled = true;
@@ -39,37 +39,24 @@ export function shopGroups(state,data,settle) {
   }
   function editItem(item,onQty) {
     const details = el('details','item-options'), menu = el('summary','','Editar'); details.append(menu);
-    menu.setAttribute('aria-label','Editar ' + item.nameSnapshot);
+    menu.setAttribute('aria-label','Editar ' + item.nameSnapshot); iconOnly(menu,'edit');
     const wrap = el('div','form-grid');
     const label = el('div','quantity-control','Cantidad'), qty = el('input'); qty.maxLength = 80; qty.value = item.qtyText ?? '';
     qty.setAttribute('aria-label','Cantidad de ' + item.nameSnapshot);
-    const stepper = el('div','qty-step');
-    for (const step of [-1,1]) {
-      const control = el('button','secondary',step < 0 ? '−' : '+'); control.type = 'button';
-      control.setAttribute('aria-label',(step < 0 ? 'Disminuir' : 'Aumentar') + ' cantidad de ' + item.nameSnapshot);
-      listen(control,'click',() => {
-        const parsed = quantity(qty.value);
-        if (parsed.qty === null) throw new Error('Definí una cantidad numérica antes de ajustarla.');
-        qty.value = [Math.max(0,parsed.qty+step).toLocaleString('es-PY',{useGrouping:false,maximumFractionDigits:10}),parsed.unit].filter(Boolean).join(' ');
-        onQty(qty);
-      });
-      if (step > 0) stepper.append(qty);
-      stepper.append(control);
-    }
-    label.append(stepper);
+    label.textContent = ''; label.append(qty); quantityInput(qty);
     listen(qty,'change',() => onQty(qty));
     const shop = picker('Comercio',data.stores.filter(r => r.active || r.id === item.storeId),'Sin comercio',item.storeId);
     listen(shop.select,'change',async () => { await settle(); await moveLine(state.list.id,item.id,shop.select.value || null); location.reload(); });
     const unitPrice = el('label','','Precio por unidad (Gs.)'), unitInput = el('input');
     unitInput.inputMode = 'numeric'; unitInput.value = item.unitPricePyg ?? ''; unitPrice.append(unitInput);
-    const calculate = el('button','secondary','Aplicar precio unitario'); calculate.type = 'button';
+    const calculate = iconOnly(el('button','secondary','Aplicar precio unitario'),'calculator'); calculate.type = 'button';
     listen(calculate,'click',async () => {
       await settle();
       if (!unitInput.value.trim()) throw new Error('Ingresá un precio unitario.');
       await updateLine(state.list.id,item.id,{pricingMode:'unit',unitPricePyg:unitInput.value,qtyText:qty.value});
       location.reload();
     });
-    const remove = el('button','secondary','Quitar producto'); remove.type = 'button';
+    const remove = iconOnly(el('button','secondary','Quitar producto'),'trash'); remove.type = 'button';
     listen(remove,'click',async () => {
       if (window.confirm('¿Quitar «' + item.nameSnapshot + '» de esta lista?')) {
         await settle(); await removeLine(state.list.id,item.id); location.reload();

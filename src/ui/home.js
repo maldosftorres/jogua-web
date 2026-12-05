@@ -1,7 +1,7 @@
 import { overview, loadList, reopenArchived } from '../data/shopping.js';
 import { alertPreferences } from '../data/preferences.js';
 import { pyg } from '../domain/pricing.js';
-import { $, el, linkRow, listUrl, listen } from './common.js';
+import { iconOnly,$, el, linkRow, listUrl, listen } from './common.js';
 import { setupNewList } from './new-list.js';
 
 import { quote } from '../domain/purchase.js';
@@ -36,7 +36,7 @@ export async function home() {
   $('#archive-box').hidden = !archived.length;
   for (const list of archived) {
     const row = el('div','catalog-row'); row.append(el('strong','row-copy',list.name));
-    const restore = el('button','secondary','Recuperar');
+    const restore = iconOnly(el('button','secondary','Recuperar'),'restore');
     listen(restore,'click',async () => { await reopenArchived(list.id); location.assign(listUrl(list.id)); });
     row.append(restore); $('#archived-lists').append(row);
   }

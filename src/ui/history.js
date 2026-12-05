@@ -1,4 +1,4 @@
-import { $,el,listen,listUrl } from './common.js';
+import { iconOnly,$,el,listen,listUrl } from './common.js';
 import { historyData,repeatList,recordCashback } from '../data/purchases.js';
 import { recordRefund } from '../data/refunds.js';
 import { expectedCashback,refundTotal,confirmedCost } from '../domain/receipts.js';
@@ -48,7 +48,7 @@ export async function historyPage() {
         if (r.expectedCashbackPyg > 0) {
           const form = el('form','buttons'), label = el('label','','Total recibido (Gs.)'), input = el('input');
           input.inputMode = 'numeric'; input.required = true; input.value = r.receivedCashbackPyg;
-          const save = el('button','','Guardar reintegro'); label.append(input); form.append(label,save); detail.append(form);
+          const save = iconOnly(el('button','','Guardar reintegro'),'save'); label.append(input); form.append(label,save); detail.append(form);
           listen(form,'submit',async e => {
             e.preventDefault(); save.disabled = true;
             try { await recordCashback(r.id,input.value,r.receivedCashbackPyg); location.reload(); } finally { save.disabled = false; }
@@ -66,7 +66,7 @@ export async function historyPage() {
           if (key === 'note') control.maxLength = 120;
           label.append(control); refundForm.append(label); controls[key] = control;
         }
-        const saveRefund = el('button','secondary','Guardar devolución'), operationId = crypto.randomUUID();
+        const saveRefund = iconOnly(el('button','secondary','Guardar devolución'),'save'), operationId = crypto.randomUUID();
         refundForm.append(saveRefund); returns.append(refundForm); detail.append(returns);
         listen(refundForm,'submit',async event => {
           event.preventDefault(); saveRefund.disabled = true;
@@ -77,7 +77,7 @@ export async function historyPage() {
         });
         card.append(detail);
       }
-      const repeat = el('button','secondary','Repetir compra');
+      const repeat = iconOnly(el('button','secondary','Repetir compra'),'repeat');
       listen(repeat,'click',async () => { repeat.disabled = true; try { location.assign(listUrl(await repeatList(id))); } finally { repeat.disabled = false; } });
       card.append(repeat); box.append(card);
     }

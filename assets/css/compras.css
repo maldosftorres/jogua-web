@@ -65,3 +65,15 @@ meter { display:block; width:100%; height:1rem; margin-bottom:.8rem; accent-colo
 select[multiple] { min-height:7rem }
 .stack { min-width:0 }
 .stack > *, .form-grid > * { min-width:0; overflow-wrap:anywhere }
+
+.quantity-picker { min-width:0; width:100%; border:0; padding:0; margin:0; display:grid; gap:.45rem }
+.quantity-picker legend { padding:0; margin-bottom:.35rem; font-weight:600 }
+.quantity-picker .qty-step { display:flex; width:100% }
+.quantity-picker .qty-step input { width:100%; min-width:0 }
+.unit-tags { display:flex; flex-wrap:wrap; gap:.3rem }
+.unit-tags button.chip { padding:.4rem .55rem; font-size:.8rem; min-width:44px }
+.quantity-picker small:empty { display:none }
+.review-line > .quantity-picker { flex:1 1 100%; max-width:100% }
+.add-form > .quantity-picker { grid-column:1/-1 }
+.add-form .unit-tags button { grid-column:auto }
+input:not([type]), input[type=text], textarea { text-transform:uppercase }

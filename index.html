@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es-PY">
   <head>
-    <meta name="jogua-release" content="v1.0.0-rc1">
+    <meta name="jogua-release" content="v1.0.0-rc3">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#07549b">
@@ -9,8 +9,10 @@
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/img/icon-192.png">
     <link rel="apple-touch-icon" href="./assets/img/icon-192.png">
+    <script src="./src/ui/theme-init.js"></script>
     <link rel="stylesheet" href="./assets/css/app.css">
     <link rel="stylesheet" href="./assets/css/compras.css">
+    <link rel="stylesheet" href="./assets/css/theme.css">
     <script type="module" src="./src/ui/app.js"></script>
   </head>
   <body data-page="home">
@@ -46,7 +48,7 @@
         <section>
           <h2>Acciones rápidas</h2>
           <div class="actions">
-            <button class="action primary" id="new" data-icon="plus">Nueva lista</button>
+            <button class="action primary" id="new" data-action-icon="plus">Nueva lista</button>
             <a class="action green" href="./pages/descuentos.html" data-icon="tag">Descuentos</a>
             <a class="action sky" href="./pages/catalogo.html" data-icon="basket">Productos</a>
             <a class="action lavender" href="./pages/historial.html" data-icon="list">Historial</a>
@@ -82,8 +84,8 @@
               </select>
             </label>
             <div class="buttons">
-              <button type="button" class="secondary" id="cancel">Cancelar</button>
-              <button>Crear lista</button>
+              <button type="button" class="secondary" id="cancel" data-action-icon="close">Cancelar</button>
+              <button data-action-icon="plus">Crear lista</button>
             </div>
             <p id="form-error" role="alert"></p>
           </form>

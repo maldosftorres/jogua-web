@@ -1,11 +1,12 @@
 const scope = self.registration.scope;
 const prefix = 'jogua:' + new URL(scope).pathname + ':';
-const release = 'v1.0.0-rc1';
+const release = 'v1.0.0-rc3';
 const cacheName = prefix + release;
 const files = [
   'assets/css/app.css',
   'assets/css/compras.css',
   'assets/css/tokens.css',
+  'assets/css/theme.css',
   'assets/fonts/GoogleSans.md',
   'assets/fonts/OFL-GoogleSans.txt',
   'assets/fonts/google-sans-latin-ext-variable.woff2',
@@ -28,6 +29,7 @@ const files = [
   'src/data/backup.js',
   'src/data/catalog.js',
   'src/data/database.js',
+  'src/data/defaults.js',
   'src/data/import-template.js',
   'src/data/insights.js',
   'src/data/limits.js',
@@ -44,6 +46,7 @@ const files = [
   'src/domain/purchase.js',
   'src/domain/receipts.js',
   'src/domain/template.js',
+  'src/domain/text.js',
   'src/ui/analytics.js',
   'src/ui/app.js',
   'src/ui/benefits.js',
@@ -54,11 +57,13 @@ const files = [
   'src/ui/history.js',
   'src/ui/home.js',
   'src/ui/import.js',
+  'src/ui/inputs.js',
   'src/ui/limits.js',
   'src/ui/list-groups.js',
   'src/ui/list.js',
   'src/ui/new-list.js',
-  'src/ui/settings.js'
+  'src/ui/settings.js',
+  'src/ui/theme-init.js'
 ];
 const assets = new Set(files.map(path => new URL(path,scope).href));
 self.addEventListener('install', event => {

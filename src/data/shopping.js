@@ -1,6 +1,7 @@
 import { read, transaction } from './database.js';
 import { label, quantity } from '../domain/template.js';
 import { grossAmount } from '../domain/pricing.js';
+import { normalizeRecord } from '../domain/text.js';
 
 import { businessDate, validDate, amountFromUnit, compatiblePair } from '../domain/purchase.js';
 
@@ -102,7 +103,7 @@ export function updateLine(id, itemId, change) {
     }
     if ('purchased' in change) row.purchased = Boolean(change.purchased);
     await read(items.put(row));
-    return row;
+    return normalizeRecord(row);
   });
 }
 export function configureGroup(id,storeId,paymentMethodId,promotionId,secondaryPromotionId = null) {
