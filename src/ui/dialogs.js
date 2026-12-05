@@ -66,7 +66,7 @@ export function appearance(button) {
   automatic.addEventListener('change',() => update({theme:automatic.checked ? 'system' : document.documentElement.dataset.theme}));
   const sizes = el('fieldset','font-options'); sizes.id = 'appearance-fontSize'; sizes.append(el('legend','','Tamaño del texto'));
   const tags = el('div','font-tags');
-  for (const [value,title] of [['small','Pequeño'],['medium','Mediano'],['large','Grande']]) {
+  for (const [value,title] of [['small','Pequeño · 12 px'],['medium','Mediano · 16 px'],['large','Grande · 18 px']]) {
     const tag = el('button','chip',title); tag.type = 'button'; tag.dataset.fontSize = value;
     tag.addEventListener('click',() => update({fontSize:value})); tags.append(tag);
   }

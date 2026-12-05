@@ -49,6 +49,7 @@ export async function catalogPage(table = new URL(location.href).searchParams.ge
     $('h1').textContent = titles[table]; document.title = titles[table] + ' · Joguá';
     for (const [name,title] of Object.entries(titles).filter(([key]) => key !== 'promotions')) {
       const a = el('a','chip',title); a.href = url('pages/catalogo.html?tipo=' + name);
+      a.addEventListener('focus',() => a.scrollIntoView({block:'nearest',inline:'nearest'}));
       if (name === table) a.setAttribute('aria-current','page');
       $('#catalog-tabs').append(a);
     }

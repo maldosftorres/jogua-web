@@ -63,7 +63,7 @@ button.theme-toggle { background:rgb(255 255 255 / 12%); color:#fff; border:1px 
 :root[data-theme=dark] button.theme-toggle { background:#243c54; color:#fff; border-color:#6e859f }
 @media(min-width:760px) { :root[data-theme=dark] nav { background:transparent } }
 
-:root[data-font-size=small] { font-size:87.5% }
+:root[data-font-size=small] { font-size:75% }
 :root[data-font-size=medium] { font-size:100% }
 :root[data-font-size=large] { font-size:112.5% }
 dialog { max-height:calc(100dvh - 2rem); overflow:auto; overscroll-behavior:contain; box-sizing:border-box }

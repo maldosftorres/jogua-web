@@ -9,6 +9,9 @@
 .stack { display: grid; gap: 1rem }
 .chips, .row-buttons, .days, .inline-check { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap }
 .chips { margin: .7rem 0 }
+#catalog-tabs { flex-wrap:nowrap; overflow-x:auto; padding:6px; margin-inline:-6px }
+#catalog-tabs .chip { flex-shrink:0; white-space:nowrap; scroll-margin-inline:6px }
+body[data-page=catalog] .card { min-width:0 }
 button.chip, a.chip, .days label { background: #e9f4fa; color: var(--deep); border-radius: 12px; padding: .5rem .8rem; font-weight: 650; min-height: 44px; display: inline-flex; align-items: center }
 .chip[aria-pressed=true], .chip[aria-current=page] { background: var(--blue); color: white }
 .days { grid-column: 1/-1; border: 1px solid var(--line); border-radius: 12px; padding: .7rem }
@@ -47,6 +50,9 @@ details > summary { cursor: pointer; min-height: 44px; padding: .55rem 0; color:
 @media (max-width: 600px) {
   .catalog-row { flex-wrap: wrap }
   .catalog-row .row-buttons { flex-basis: 100% }
+  body[data-page=catalog] .catalog-row { display:grid; grid-template-columns:32px minmax(0,1fr) auto; gap:.5rem; padding:.65rem 0 }
+  body[data-page=catalog] .catalog-row > .icon-tile { width:32px; height:32px; border-radius:9px }
+  body[data-page=catalog] .catalog-row .row-buttons { flex-wrap:nowrap; flex-basis:auto; gap:4px }
   .shop-group { padding: .55rem }
   .item { grid-template-columns: 32px minmax(0,1fr) minmax(5rem,32%) }
   .item input.amount { width: 100%; padding-inline: .35rem }
