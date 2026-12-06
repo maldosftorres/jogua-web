@@ -79,7 +79,8 @@ select[multiple] { min-height:7rem }
 .unit-tags { display:flex; flex-wrap:wrap; gap:.3rem }
 .unit-tags button.chip { padding:.4rem .55rem; font-size:.8rem; min-width:44px }
 .quantity-picker small:empty { display:none }
-.review-line > .quantity-picker { flex:1 1 100%; max-width:100% }
+.review-line { display:grid; grid-template-columns:44px minmax(0,1fr); align-items:start; gap:.6rem }
+.review-line > .quantity-picker { grid-column:1/-1; max-width:100% }
 .add-form > .quantity-picker { grid-column:1/-1 }
 .add-form .unit-tags button { grid-column:auto }
 input:not([type]), input[type=text], textarea { text-transform:uppercase }
